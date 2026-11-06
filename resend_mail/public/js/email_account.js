@@ -23,3 +23,18 @@ frappe.ui.form.on("Email Account", {
 		frm.trigger("refresh");
 	},
 });
+
+// Show this account's own webhook URL — each Resend account has its own endpoint and secret.
+frappe.ui.form.on("Email Account", {
+	refresh(frm) {
+		const wrapper = frm.fields_dict.resend_help && frm.fields_dict.resend_help.$wrapper;
+		if (!wrapper || frm.doc.service !== "Resend") return;
+		const url = frm.is_new()
+			? __("Save the account first to get its webhook URL.")
+			: `${window.location.origin}/api/method/resend_mail.api.webhook?account=${encodeURIComponent(frm.doc.name)}`;
+		wrapper.find(".resend-webhook").remove();
+		wrapper.append(
+			`<p class="resend-webhook text-muted">${__("Webhook URL")} (${__("add in Resend → Webhooks, events: all email.*")}):<br><code>${frappe.utils.escape_html(url)}</code></p>`
+		);
+	},
+});

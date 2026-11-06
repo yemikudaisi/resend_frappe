@@ -288,3 +288,6 @@ after_migrate = "resend_mail.setup.after_install"
 doctype_js = {"Email Account": "public/js/email_account.js"}
 
 doc_events = {"Email Account": {"before_validate": "resend_mail.email_account.apply_resend_defaults"}}
+
+# Keep the webhook audit trail from growing forever (Log Settings).
+default_log_clearing_doctypes = {"Resend Event Log": 90}
