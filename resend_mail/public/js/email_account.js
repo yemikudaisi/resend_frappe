@@ -8,7 +8,8 @@ frappe.email_defaults["Resend"] = {
 	login_id_is_different: 1,
 	login_id: "resend",
 	smtp_server: "smtp.resend.com",
-	smtp_port: 587,
+	// 2587, not 587: same relay, but not filtered by networks that block the standard SMTP ports.
+	smtp_port: 2587,
 	use_tls: 1,
 	use_ssl_for_outgoing: 0,
 	always_use_account_email_id_as_sender: 1,

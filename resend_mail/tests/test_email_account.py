@@ -23,10 +23,14 @@ class TestResendEmailAccount(IntegrationTestCase):
 		acc = self._account("notify@resend-one.test")
 		self.assertEqual(acc.smtp_server, "smtp.resend.com")
 		self.assertEqual(acc.login_id, "resend")
-		self.assertEqual((acc.smtp_port, acc.use_tls, acc.enable_outgoing, acc.enable_incoming), ("587", 1, 1, 0))
+		self.assertEqual((acc.smtp_port, acc.use_tls, acc.enable_outgoing, acc.enable_incoming), ("2587", 1, 1, 0))
 
 	def test_several_resend_accounts_coexist(self):
 		a = self._account("a@resend-a.test")
 		b = self._account("b@resend-b.test")
 		self.assertNotEqual(a.name, b.name)
 		self.assertEqual({a.service, b.service}, {"Resend"})
+
+	def test_ssl_port_switches_transport_to_ssl(self):
+		acc = self._account("ssl@resend-ssl.test", smtp_port="2465")
+		self.assertEqual((acc.smtp_port, acc.use_ssl_for_outgoing, acc.use_tls), ("2465", 1, 0))
